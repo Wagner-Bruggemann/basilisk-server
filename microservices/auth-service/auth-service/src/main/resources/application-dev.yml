@@ -1,0 +1,36 @@
+basilisk:
+  cors:
+    allowed-origins:
+      - http://localhost:3000
+  security:
+    secret: "727ede17344daa3fb2757f503d592808691be537e9bcb0a2301e88995c649451"
+    token-expiration-in-hours: 3
+    refresh-token-expiration-in-hours: 10
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+server:
+  port: 8001
+
+spring:
+  application:
+    name: auth-service
+  datasource:
+    url: "jdbc:postgresql://localhost:2001/basilisk"
+    username: "postgres"
+    password: "postgres"
+  flyway:
+    enabled: true
+    locations: classpath:db/migration-dev
+    baseline-on-migrate: true
+    validate-on-migrate: true
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+#    properties:
+#      hibernate:
+#        format_sql: true
